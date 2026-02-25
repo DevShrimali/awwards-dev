@@ -1,26 +1,57 @@
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@700&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@font-face {
+  font-family: "PPSupplyMono";
+  src: url("/fonts/PPSupplyMono-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-warm-black: #1a1917;
+  --color-warm-white: #f8f5f2;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background: #0a0a0a;
+    width: 100vw;
+    height: 700vh;
+    overflow-x: hidden;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: var(--color-warm-white);
+    line-height: 1.2;
+    margin: 0;
+    padding: 0;
+    font-family: "PPSupplyMono", monospace;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility font-satoshi {
+  font-family: "Satoshi", sans-serif;
+  font-weight: 700;
+}
+
+/* Lenis Recommended CSS */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
 }
